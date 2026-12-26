@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop Adviser</title>
+<meta name="description" content="See what dropping a course does to your scholarship, GPA and graduation, and ask an assistant that lets the calculator do the maths.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23ffd52e%27/%3E%3Cpath d=%27M6 11h20v10H6z%27/%3E%3Cpath d=%27M20 6v20%27 stroke=%27%23d32f12%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="agent-manifest" href="agent-manifest.json">
+</head>
+<body>
+<header>
+  <h1>Ask before you drop a course</h1>
+  <p>One dropped course can raise your GPA and still cost you next semester's scholarship. Tap <b>Drop</b> and see before you do it, or <a href="#assistant">ask in your own words</a>.</p>
+</header>
+
+<main>
+  <section id="editor" aria-labelledby="courses-title">
+    <div class="head">
+      <h2 id="courses-title">This semester's courses</h2>
+      <label class="inline" for="example">Example
+        <select id="example">
+          <option value="">Choose…</option>
+          <option value="trap">One credit short</option>
+          <option value="rescue">An F is coming</option>
+          <option value="blank">Start empty</option>
+        </select>
+      </label>
+    </div>
+    <ul id="courses"></ul>
+    <div class="buttons"><button id="add" type="button">Add a course</button>
+    <button id="undo" type="button" hidden>Undo the assistant's change</button></div>
+
+    <h2>About you</h2>
+    <div class="fields">
+      <label for="cohort">When you entered<select id="cohort"></select></label>
+      <label for="semester">Semester you are in now<select id="semester"></select></label>
+      <label for="before">Credits earned before this semester<input id="before" type="number" min="0" max="300" inputmode="numeric"></label>
+      <label for="tuition">Full tuition per semester, ₩<input id="tuition" type="number" min="0" step="1000" inputmode="numeric"></label>
+    </div>
+
+    <details id="rules-box">
+      <summary>Not at Inha CIS? Use your own university's rules</summary>
+      <label class="check" for="custom"><input id="custom" type="checkbox"> Use the numbers below instead of Inha's</label>
+      <div class="fields" id="custom-fields"></div>
+      <p class="small">GPA is on a 4.5 scale (A+ = 4.5). Leave a scholarship level at 0% if you don't need it.</p>
+    </details>
+    <a id="mini" href="#result"></a>
+  </section>
+
+  <section id="result" aria-live="polite" aria-labelledby="verdict">
+    <h2 id="verdict"></h2>
+    <p id="why"></p>
+    <div id="bars"></div>
+    <div id="figures"></div>
+    <ul id="notes"></ul>
+    <p id="advice"></p>
+    <div id="up">
+      <h3 id="up-title"></h3>
+      <p id="up-lead"></p>
+      <ul id="up-list"></ul>
+    </div>
+    <button id="copy" type="button">Copy summary for your adviser</button>
+  </section>
+</main>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Drop Adviser</h2>
+  <p>Tell it your courses in one sentence, or ask “what if I get a B in Signals?”. It fills in the page above and runs the calculator. The calculator does the maths, not the AI model.</p>
+  <p class="small">Your messages and the courses on this page go to the AI provider you choose in the settings below. If you don't use the assistant, nothing you type leaves this browser.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. The calculator above still works.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>What the calculator checks</h2>
+  <div class="columns">
+    <div><h3>Credits come before grades</h3><p>For Global Scholarship 2 you need 16 credits after add/drop and 15 after the withdrawal period, and you must pass at least 15. In the 7th semester it is 12 and 9. An F counts as zero credits.</p></div>
+    <div><h3>Then GPA sets the amount</h3><p>The table depends on when you entered. GPA is the credit-weighted average of this semester; a P gives credits but no grade points. The page never rounds a GPA up.</p></div>
+    <div><h3>What it can't know</h3><p>Your real grades, tuition changes and exceptions. This is a student project, not an official service. Ask the CIS Office before you withdraw: a withdrawal can't be undone after the period ends.</p></div>
+  </div>
+  <h3>Where the rules come from</h3>
+  <ul class="sources">
+    <li><a href="https://sgcs.inha.ac.kr/bbs/sgcs/2315/190063/artclView.do">CIS Scholarship Guide</a>, 1 September 2026: credits and GPA tables</li>
+    <li><a href="https://sgcs.inha.ac.kr/bbs/sgcs/2315/193113/artclView.do">Academic Rules Guide</a>, 12 October 2026: withdrawal, grade points, academic warning</li>
+    <li><a href="https://sgcs.inha.ac.kr/bbs/sgcs/2315/193108/artclView.do">Graduation Guide</a>, 12 October 2026: 130 credits, 8 semesters</li>
+    <li><a href="https://sgcs.inha.ac.kr/sgcs/9133/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2djcyUyRjIzMTUlMkYxNzkwMjglMkZhcnRjbFZpZXcuZG8lM0Y%3D">Course Withdrawal notice</a>, spring 2026: two or more withdrawals remove the scholarship</li>
+    <li><a href="https://eng.inha.ac.kr/eng/3682/subview.do">Course Registration page</a>: a retaken course is graded A0 at most</li>
+  </ul>
+  <p class="small">Checked on 24 December 2026. Other agent sites can ask this site to check a plan; they never see what you typed here.</p>
+</section>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

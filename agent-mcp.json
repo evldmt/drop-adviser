@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "course_drop_adviser",
+  "front_man": "drop_adviser",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

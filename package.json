@@ -1,0 +1,8 @@
+{
+  "name": "drop-adviser",
+  "version": "0.1.0",
+  "description": "An open agentic website that shows what dropping a course does to your scholarship and graduation.",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test test/*.test.js", "start": "python3 -m http.server 8000", "build": "node ../agentic-web/skills/agentify-website/scripts/build_network.mjs course_drop_adviser.hocon --manifest agent-manifest.json" }
+}

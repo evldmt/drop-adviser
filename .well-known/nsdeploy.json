@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "course_drop_adviser",
+      "front_man": "drop_adviser",
+      "aliases": [
+        "course_drop_adviser",
+        "drop_adviser"
+      ],
+      "url": "course_drop_adviser"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "brand": "Drop Adviser",
+  "networks": [
+    {
+      "name": "course_drop_adviser",
+      "front_man": "drop_adviser",
+      "hocon": "./course_drop_adviser.network.json",
+      "description": "Shows what dropping a course does to your scholarship, GPA and graduation. The site's calculator does the maths; the model only explains.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "students",
+        "scholarship"
+      ],
+      "sample_queries": [
+        "I entered in 2024-1 and I'm in semester 5 with 70 credits. Algorithms 3 credits A+, Statistics 3 A0, Physics 3 C+, Writing 3 A0, Korean 3 A+, Lab 2 A0. Should I drop Physics?",
+        "On this page, what if I keep every course and get a B+ in all of them?",
+        "How many credits do I need to keep the scholarship, and where is that written?",
+        "Why would a higher GPA still lose the scholarship?",
+        "Withdraw me from Physics in the university portal."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Other sites may call this one."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "course_drop_adviser",
+    "front_man": "drop_adviser",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17160f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "course_drop_adviser",
+        "front_man": "drop_adviser",
+        "aliases": [
+          "course_drop_adviser",
+          "drop_adviser"
+        ],
+        "url": "course_drop_adviser"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_plan",
+      "what_if",
+      "update_plan",
+      "get_rules",
+      "check_drop_plan"
+    ]
+  }
+}
