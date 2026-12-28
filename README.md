@@ -2,6 +2,8 @@
 
 Dropping a hard course can raise your GPA and still cost you next semester's scholarship, because credits are checked before grades. Drop Adviser is an open agentic website that shows what happens **before** you withdraw. You can fill in the form, or tell an assistant in your own words.
 
+**Try it:** https://evldmt.github.io/drop-adviser/. For the assistant, open AI model settings and select Connect with OpenRouter: it gives you a key for a free model, with a daily limit. Any other provider key works too.
+
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/), starting on 24 December 2026. The author is also preparing a different project for Cosmo Hacks that shares the scholarship calculator (`js/engine.js`, `js/rules.js`).
 
 ## What is agentic about it

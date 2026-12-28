@@ -44,7 +44,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "To use the assistant, open AI model settings below and select Connect with OpenRouter. It uses a free model with a daily limit."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
