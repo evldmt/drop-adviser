@@ -2,6 +2,8 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 
+import { fetchWithBackups } from "./js/model-fallback.js";
+
 /**
  * Boots the browser runtime in the page's assistant section.
  *
@@ -31,6 +33,8 @@ export class AssistantMount {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
+      // Must come before the runtime loads, because the runtime keeps its own copy of fetch.
+      globalThis.fetch = fetchWithBackups(globalThis.fetch.bind(globalThis));
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
       const booted = await boot("#agent-app", {
@@ -44,7 +48,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "To use the assistant, open AI model settings below and select Connect with OpenRouter. It uses a free model with a daily limit."
+        ? "To use the assistant, open AI model settings below and select Connect with OpenRouter. It uses free models with a daily limit."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();

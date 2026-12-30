@@ -2,7 +2,7 @@
 
 Dropping a hard course can raise your GPA and still cost you next semester's scholarship, because credits are checked before grades. Drop Adviser is an open agentic website that shows what happens **before** you withdraw. You can fill in the form, or tell an assistant in your own words.
 
-**Try it:** https://evldmt.github.io/drop-adviser/. For the assistant, open AI model settings and select Connect with OpenRouter: it gives you a key for a free model, with a daily limit. Any other provider key works too.
+**Try it:** https://evldmt.github.io/drop-adviser/. For the assistant, open AI model settings and select Connect with OpenRouter: it gives you a key for a free model, with a daily limit. If that model is busy, OpenRouter passes the request to another free one. Any other provider key works too.
 
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/), starting on 24 December 2026. The author is also preparing a different project for Cosmo Hacks that shares the scholarship calculator (`js/engine.js`, `js/rules.js`).
 
@@ -37,6 +37,7 @@ npm run build # after changing the .hocon; needs the agentic-web repository clon
 | `js/engine.js` | The calculator: pure functions, no page code |
 | `js/report.js` | Turns results into words and JSON, for the page and for agents |
 | `js/app.js` | The form, and the three functions the assistant may call |
+| `js/model-fallback.js` | Names backup models for when a free one is busy |
 | `site-actions.js` | Offers those functions to this page's assistant |
 | `bridge/bridge-actions.js` | Offers two reads to other sites |
 | `course_drop_adviser.hocon` | The agent and its instructions |
