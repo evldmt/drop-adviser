@@ -8,6 +8,7 @@ const body = (model) => JSON.stringify({ model, messages: [], stream: true });
 test("a free OpenRouter model gets free backups and keeps the rest of the request", () => {
   const sent = JSON.parse(withBackups(URL_OPENROUTER, body("google/gemma-4-31b-it:free")));
   assert.deepEqual(sent.models, ["google/gemma-4-31b-it:free", ...BACKUPS]);
+  assert.ok(sent.models.length <= 3, "OpenRouter rejects a longer list");
   assert.equal(sent.stream, true);
   assert.ok(sent.models.every((name) => /[:/]free$/.test(name)), "a free choice must stay free");
   assert.equal(new Set(JSON.parse(withBackups(URL_OPENROUTER, body(BACKUPS[0]))).models).size, BACKUPS.length);

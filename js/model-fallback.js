@@ -4,12 +4,9 @@
 // Any other provider, and any paid model, is left alone: a free choice never becomes a paid one.
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-// From different companies, because a busy one is often busy for all its models. The last
-// entry is OpenRouter's own router, which picks any free model that can call tools.
-export const BACKUPS = [
-  "nvidia/nemotron-3-ultra-550b-a55b:free", "z-ai/glm-5.3:free",
-  "nvidia/nemotron-3.5-lightning:free", "openrouter/free",
-];
+// OpenRouter allows three models in the list, so two backups. The last one is OpenRouter's
+// own router, which picks any free model that can call tools.
+export const BACKUPS = ["nvidia/nemotron-3-ultra-550b-a55b:free", "openrouter/free"];
 
 /** The request body with backup models added, or null when it should stay as it is. */
 export function withBackups(url, body) {
